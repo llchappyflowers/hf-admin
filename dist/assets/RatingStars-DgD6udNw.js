@@ -1,0 +1,6 @@
+import{c as o,j as r,S as i}from"./index-bX_6lRyn.js";/**
+ * @license lucide-react v0.546.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const s=[["path",{d:"M16 7h6v6",key:"box55l"}],["path",{d:"m22 7-8.5 8.5-5-5L2 17",key:"1t1m79"}]],g=o("trending-up",s),n={1:{text:"text-red-500",fill:"fill-red-500",bar:"bg-red-500",soft:"bg-red-50 dark:bg-red-500/10"},2:{text:"text-orange-500",fill:"fill-orange-500",bar:"bg-orange-500",soft:"bg-orange-50 dark:bg-orange-500/10"},3:{text:"text-amber-500",fill:"fill-amber-500",bar:"bg-amber-500",soft:"bg-amber-50 dark:bg-amber-500/10"},4:{text:"text-lime-600",fill:"fill-lime-500",bar:"bg-lime-500",soft:"bg-lime-50 dark:bg-lime-500/10"},5:{text:"text-emerald-500",fill:"fill-emerald-500",bar:"bg-emerald-500",soft:"bg-emerald-50 dark:bg-emerald-500/10"}},b=e=>n[Math.min(5,Math.max(1,Math.round(e)))],m=({rating:e,size:l=16})=>r.jsx("div",{className:"flex gap-1","aria-label":`${e.toFixed(1)} од`,children:[1,2,3,4,5].map(t=>{const a=b(e);return r.jsx(i,{size:l,className:`${t<=Math.round(e)?`${a.fill} ${a.text}`:"text-zinc-200 dark:text-zinc-700"} transition-colors`},t)})});export{m as R,g as T,b as g};

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="mn">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ed5567" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Happy Flowers" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/pwa-icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/pwa-icon-192.png" />
+  <title>Happy Flowers CMS</title>
+  <script>
+    // Prevent FOUC by applying theme as early as possible
+    (function () {
+      try {
+        const stored = localStorage.getItem('theme');
+        console.log('[Early Script] Stored theme:', stored);
+
+        const theme = (stored === 'light' || stored === 'dark')
+          ? stored
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+        console.log('[Early Script] Applying theme:', theme);
+
+        if (theme === 'dark') {
+          document.documentElement.classList.add('dark');
+          console.log('[Early Script] Added dark class to html');
+        } else {
+          document.documentElement.classList.remove('dark');
+          console.log('[Early Script] Removed dark class from html');
+        }
+
+        console.log('[Early Script] Final html classList:', document.documentElement.classList.toString());
+      } catch (e) {
+        console.warn('Failed to apply theme:', e);
+      }
+    })();
+  </script>
+  <script type="module" crossorigin src="/assets/index-bX_6lRyn.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-B19sAdM2.css">
+</head>
+
+<body>
+  <div id="root"></div>
+</body>
+
+</html>
